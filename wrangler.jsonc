@@ -73,35 +73,19 @@
   "kv_namespaces": [
     {
       "binding": "KV",
-      "id": "4abd52f3f2c549ac83cc2cb4ceec8620",
+      "id": "709faacbde1d4983ad59a13b604fc528",
     },
     {
       "binding": "OAUTH_KV",
-      "id": "bd1759494309474a9b423b029967b0db",
+      "id": "a396c4d57a6945c4b5437da01b8734c5",
     },
   ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "open-seo",
-      "database_id": "37bee90a-e1aa-404f-b01e-b0d1d479bda1",
+      "database_id": "9adcecac-a991-48fc-8b56-f59c3711cb55",
       "migrations_dir": "drizzle",
-    },
-  ],
-  // Postgres scale path (opt-in; D1 is the default). Hyperdrive is the ONLY way
-  // the app connects to Postgres — there is no direct-connection fallback. For
-  // local dev, `localConnectionString` is the throwaway Docker Postgres from
-  // docs/LOCAL_POSTGRES.md, and nothing connects to it unless
-  // DATABASE_PROVIDER=postgres is set in .env.local.
-  //
-  // Running raw `wrangler deploy` against another account? DELETE this block —
-  // the id lives in OpenSEO's account and the deploy fails without access to
-  // it. (Alchemy deploys and the Docker image never read it.)
-  "hyperdrive": [
-    {
-      "binding": "HYPERDRIVE",
-      "id": "9d64ccfb559f44449ce52a143912f898",
-      "localConnectionString": "postgres://openseo:openseo@localhost:5433/openseo",
     },
   ],
   "r2_buckets": [

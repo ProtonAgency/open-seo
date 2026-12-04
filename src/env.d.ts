@@ -16,6 +16,11 @@ declare namespace Cloudflare {
     BYPASS_EMAIL_VERIFICATION?: string;
     TEAM_DOMAIN?: string;
     POLICY_AUD?: string;
+    // Optional: lets one Cloudflare Access service token (e.g. an MCP
+    // connector) act as a fixed user in cloudflare_access mode.
+    MCP_SERVICE_TOKEN_CLIENT_ID?: string;
+    MCP_SERVICE_TOKEN_USER_ID?: string;
+    MCP_SERVICE_TOKEN_USER_EMAIL?: string;
     POSTHOG_PUBLIC_KEY?: string;
     POSTHOG_HOST?: string;
     BETTER_AUTH_SECRET?: string;

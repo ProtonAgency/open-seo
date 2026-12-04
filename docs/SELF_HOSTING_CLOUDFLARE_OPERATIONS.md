@@ -26,6 +26,20 @@ MCP clients should connect to:
 https://YOUR_WORKER_HOSTNAME/mcp
 ```
 
+### Headless clients: use a service token
+
+Clients that can't do a browser login (bots, CI, server-side agents) can use a
+Cloudflare Access service token instead of Managed OAuth.
+
+1. In Zero Trust, create a service token and add a `Service Auth` policy for it
+   to your OpenSEO Access application.
+2. Add these Worker secrets so the token acts as an existing OpenSEO user:
+   - `MCP_SERVICE_TOKEN_CLIENT_ID`: the token's client ID (ends in `.access`)
+   - `MCP_SERVICE_TOKEN_USER_ID`: the user's ID
+   - `MCP_SERVICE_TOKEN_USER_EMAIL`: the user's email
+3. Send the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers on
+   every request to `/mcp`.
+
 ## How to update to the latest OpenSEO version
 
 If your repo was created from the Cloudflare Deploy button, use this flow.
